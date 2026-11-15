@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181917">
+  <meta name="description" content="Engineering case studies by Nishanth Kalluri, spanning agent systems, graph retrieval, backend services, and machine learning.">
+  <title>Selected Work | Nishanth Kalluri</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./walkthrough.css">
+  <script defer src="./walkthrough.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="Nishanth Kalluri, home">NK<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./#work">Back to home</a>
+        <a class="button button-dark" href="./#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell case-main" id="main-content">
+    <header class="case-intro">
+      <p class="kicker">Portfolio / Case studies</p>
+      <h1>Selected work.</h1>
+      <p>How I’ve built tools for debugging Windows, exploring connected data, and making complex information easier to use.</p>
+    </header>
+
+    <nav class="case-index" aria-label="Jump to a case study">
+      <a href="#windows-ai"><span class="kicker" aria-hidden="true">01</span> Windows AI</a>
+      <a href="#graph-ai"><span class="kicker" aria-hidden="true">02</span> Graph search</a>
+      <a href="#finance"><span class="kicker" aria-hidden="true">03</span> Loan management</a>
+      <a href="#course-advisor"><span class="kicker" aria-hidden="true">04</span> Course advisor</a>
+      <a href="#preference-model"><span class="kicker" aria-hidden="true">05</span> Preference modeling</a>
+      <a href="#legal-assistant"><span class="kicker" aria-hidden="true">06</span> Statute search</a>
+    </nav>
+
+    <div class="case-list">
+      <article class="case-study" id="windows-ai" aria-labelledby="windows-ai-title">
+        <span class="case-number" aria-hidden="true">01</span>
+        <div class="case-content">
+          <p class="kicker">AI systems · Microsoft</p>
+          <h2 id="windows-ai-title">Windows AI developer tooling</h2>
+          <p>Debugging a Windows issue often means reproducing a UI flow, making a change, and running the same flow again. I built a Hyper-V MCP server that let Copilot CLI agents automate those steps in virtual machines and validate fixes.</p>
+          <p>The average bug-fix cycle went from three days to half a day. I also built a crash-analysis agent that retrieved proven fixes to ground its suggestions, and an incident agent that pulled together logs, code changes, deployments, and reports for triage.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>MCP</li><li>Hyper-V</li><li>Copilot CLI</li><li>RAG</li></ul>
+
+          <section class="walkthrough" id="validation-walkthrough" aria-labelledby="walkthrough-title">
+            <header class="walkthrough-header">
+              <p class="kicker">Illustrative workflow</p>
+              <h3 id="walkthrough-title">Inside a validation run</h3>
+            </header>
+
+            <div class="walkthrough-tabs" role="tablist" aria-label="Validation steps" hidden>
+              <button type="button" role="tab" id="step-reproduce" aria-controls="panel-reproduce"><span class="step-number" aria-hidden="true">01</span> Reproduce</button>
+              <button type="button" role="tab" id="step-replay" aria-controls="panel-replay"><span class="step-number" aria-hidden="true">02</span> Replay</button>
+              <button type="button" role="tab" id="step-verify" aria-controls="panel-verify"><span class="step-number" aria-hidden="true">03</span> Verify</button>
+            </div>
+
+            <div class="walkthrough-panels">
+              <div class="walkthrough-panel" id="panel-reproduce">
+                <div>
+                  <h4>Reproduce the issue</h4>
+                  <p>An agent runs the Windows UI steps through the MCP server and observes the issue in a Hyper-V virtual machine.</p>
+                </div>
+                <div class="walkthrough-flow" role="img" aria-label="Copilot CLI to MCP server to Hyper-V VM">
+                  <span>Copilot CLI</span><span aria-hidden="true">→</span><span>MCP server</span><span aria-hidden="true">→</span><span>Hyper-V VM</span>
+                </div>
+              </div>
+              <div class="walkthrough-panel" id="panel-replay">
+                <div>
+                  <h4>Replay on the updated build</h4>
+                  <p>After a code change, the agent repeats the same UI steps in the VM to test the fix against the original behavior.</p>
+                </div>
+                <div class="walkthrough-flow" role="img" aria-label="Updated build to same UI steps">
+                  <span>Updated build</span><span aria-hidden="true">→</span><span>Same UI steps</span>
+                </div>
+              </div>
+              <div class="walkthrough-panel" id="panel-verify">
+                <div>
+                  <h4>Check the result</h4>
+                  <p>Compare what happened on the replay with the expected behavior. Repeating the same flow gives engineers a consistent check for the fix.</p>
+                </div>
+                <div class="walkthrough-flow" role="img" aria-label="Compare replay result with expected behavior">
+                  <span>Replay result</span><span aria-hidden="true">↔</span><span>Expected behavior</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="case-study" id="graph-ai" aria-labelledby="graph-ai-title">
+        <span class="case-number" aria-hidden="true">02</span>
+        <div class="case-content">
+          <p class="kicker">Applied AI · SpringWorks Therapeutics</p>
+          <h2 id="graph-ai-title">Graph search for connected data</h2>
+          <p>Answering questions about relationships between healthcare providers and organizations required repeated joins. As an AI engineering intern, I moved those relationships from Snowflake into Neo4j, bringing a frequent three-way query from 3.5 seconds to 400 milliseconds.</p>
+          <p>I used Claude and Pinecone to turn natural-language questions into Cypher queries, and used LangGraph to build the Robin voice assistant.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>Neo4j</li><li>Snowflake</li><li>Pinecone</li><li>LangGraph</li></ul>
+        </div>
+      </article>
+
+      <article class="case-study" id="finance" aria-labelledby="finance-title">
+        <span class="case-number" aria-hidden="true">03</span>
+        <div class="case-content">
+          <p class="kicker">Backend · Piramal Finance</p>
+          <h2 id="finance-title">Loan management services</h2>
+          <p>I owned three Spring Boot services supporting loan operations, including orchestration and report generation. I used telemetry to trace and remove calls to a deprecated API.</p>
+          <p>In the retention workflow, the API calculated offers on demand. I moved offer calculation out of the request path and precomputed the results, cutting API latency by 85%.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>MongoDB</li><li>Grafana</li></ul>
+        </div>
+      </article>
+
+      <article class="case-study" id="course-advisor" aria-labelledby="course-advisor-title">
+        <span class="case-number" aria-hidden="true">04</span>
+        <div class="case-content">
+          <p class="kicker">RAG · Public project</p>
+          <h2 id="course-advisor-title">UConn Course Advisor</h2>
+          <p>Prerequisites and course descriptions often live on different catalog pages. I built a conversational advisor that retrieves relevant UConn catalog entries, answers course-planning questions, and links students back to the official sources.</p>
+          <p>The app indexes catalog material with Gemini embeddings in Pinecone and passes relevant excerpts to Llama for each answer. Streamlit provides the chat interface.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>Python</li><li>LangChain</li><li>Pinecone</li><li>Streamlit</li></ul>
+          <a class="text-link" href="https://github.com/Nishanth-kalluri/courseContentChatbotPinecone">View source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case-study" id="preference-model" aria-labelledby="preference-model-title">
+        <span class="case-number" aria-hidden="true">05</span>
+        <div class="case-content">
+          <p class="kicker">Machine learning · Public project</p>
+          <h2 id="preference-model-title">LLM response preference model</h2>
+          <p>Given a prompt and two model responses, the Kaggle task is to predict which answer people prefer or whether the result is a tie. I adapted a competition notebook into a BERT fine-tuning project in PyTorch Lightning.</p>
+          <p>The repository includes separate training, inference, and model-comparison scripts so the same three-way preference task can be run across experiments.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>BERT</li><li>PyTorch Lightning</li><li>Python</li></ul>
+          <a class="text-link" href="https://github.com/Nishanth-kalluri/LLM-FINETUNE-PROJECT">View source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="case-study" id="legal-assistant" aria-labelledby="legal-assistant-title">
+        <span class="case-number" aria-hidden="true">06</span>
+        <div class="case-content">
+          <p class="kicker">RAG · Public project</p>
+          <h2 id="legal-assistant-title">Connecticut Legal Assistant</h2>
+          <p>I built a search prototype for navigating the Connecticut General Statutes. It retrieves relevant passages and returns links to the statute sections it used so readers can inspect the original text.</p>
+          <p>The app carries conversation history across follow-up questions and uses Pinecone for retrieval, Gemini for embeddings, and Groq for generation.</p>
+          <ul class="case-tags" aria-label="Technologies"><li>Python</li><li>Pinecone</li><li>Gemini</li><li>Streamlit</li></ul>
+          <a class="text-link" href="https://github.com/Nishanth-kalluri/law-assistant">View source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+    <p class="case-note">Employment details and reported results are from my résumé. Public project descriptions link to their source repositories.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="Nishanth Kalluri, home">NK<span>.</span></a>
+      <p>Nishanth Kalluri</p>
+      <a class="text-link" href="./#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
